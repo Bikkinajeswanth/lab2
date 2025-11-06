@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hospital-frontend
+  namespace: hospital
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: hospital-frontend
+  template:
+    metadata:
+      labels:
+        app: hospital-frontend
+    spec:
+      containers:
+      - name: frontend
+        image: jeswanth/hospital-frontend:latest  # fake image reference
+        ports:
+        - containerPort: 80
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hospital-frontend
+  namespace: hospital
+spec:
+  selector:
+    app: hospital-frontend
+  ports:
+  - port: 80
+    targetPort: 80
+  type: ClusterIP
+
